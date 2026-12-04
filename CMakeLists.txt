@@ -44,6 +44,7 @@ add_executable(omega
     src/filey.cpp
     src/log.cpp
     src/shader.cpp
+    src/window.cpp
 )
 
 target_include_directories(omega PRIVATE src)
