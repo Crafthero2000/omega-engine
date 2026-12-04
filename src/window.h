@@ -14,6 +14,7 @@ class Window {
         void close();
         void setTitle(const std::string& title);
         float getTime();
+        void clear();
 
         GLFWwindow* getNativeWindow() const { return window; }
 

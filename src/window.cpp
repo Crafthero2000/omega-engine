@@ -45,3 +45,7 @@ void Window::close() { glfwSetWindowShouldClose(window, true); }
 void Window::setTitle(const std::string& title) { glfwSetWindowTitle(window, title.c_str()); }
 
 float Window::getTime() { return (float)glfwGetTime(); }
+void Window::clear() {
+    glClearColor(0.1f, 0.12f, 0.15f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+}
