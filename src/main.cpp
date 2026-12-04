@@ -35,8 +35,9 @@ int main() {
             glm::mat4 view = glm::mat4(1.0f);
             view = glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
 
+            auto [w, h] = window.getFramebufferSize();
             // 3. Матрица проекции (угол обзора 45 градусов, соотношение сторон 1280/720)
-            glm::mat4 projection = glm::perspective(glm::radians(45.0f), 1280.0f / 720.0f, 0.1f, 100.0f);
+            glm::mat4 projection = glm::perspective(glm::radians(45.0f), (float)w / (float)h, 0.1f, 100.0f);
 
             // Передаем матрицы в шейдер
             cubeShader.setMat4("model", model);
