@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(OmegaEngine CXX)
+project(OmegaEngine CXX C)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -29,7 +29,7 @@ FetchContent_MakeAvailable(glm)
 # 3. GLAD (загрузчик современного OpenGL 3.3 Core)
 FetchContent_Declare(
     glad
-    GIT_REPOSITORY https://github.com/dav1dde/glad
+    GIT_REPOSITORY https://github.com/Dav1dde/glad
     GIT_TAG v0.1.36
 )
 set(GLAD_PROFILE "core" CACHE STRING "" FORCE)
@@ -40,9 +40,11 @@ FetchContent_MakeAvailable(glad)
 find_package(OpenGL REQUIRED)
 
 add_executable(omega
-main.cpp
-filey.cpp
-log.cpp
-shader.cpp
+    src/main.cpp
+    src/filey.cpp
+    src/log.cpp
+    src/shader.cpp
 )
+
+target_include_directories(omega PRIVATE src)
 target_link_libraries(omega PRIVATE glfw glm::glm glad OpenGL::GL)
