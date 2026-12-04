@@ -11,6 +11,9 @@ class Window {
         bool shouldClose() const;
         void swapBuffers();
         void pollEvents();
+        void close();
+        void setTitle(const std::string& title);
+        float getTime();
 
         GLFWwindow* getNativeWindow() const { return window; }
 

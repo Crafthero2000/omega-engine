@@ -39,3 +39,9 @@ bool Window::shouldClose() const { return glfwWindowShouldClose(window); }
 void Window::swapBuffers() { glfwSwapBuffers(window); }
 
 void Window::pollEvents() { glfwPollEvents(); }
+
+void Window::close() { glfwSetWindowShouldClose(window, true); }
+
+void Window::setTitle(const std::string& title) { glfwSetWindowTitle(window, title.c_str()); }
+
+float Window::getTime() { return (float)glfwGetTime(); }

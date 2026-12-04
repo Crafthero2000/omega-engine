@@ -1,13 +1,14 @@
 #include <glad/glad.h>
-#include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include "shader.h"
 #include "window.h"
+#include "input.h"
 
 int main() {
     Window window(1280, 720, "Omega Engine");
+    Input::init(window.getNativeWindow());
 
     {
         // Сборка шейдеров
@@ -82,8 +83,8 @@ int main() {
 
         // Главный цикл
         while (!window.shouldClose()) {
-            if (glfwGetKey(window.getNativeWindow(), GLFW_KEY_ESCAPE) == GLFW_PRESS)
-                glfwSetWindowShouldClose(window.getNativeWindow(), true);
+            if (Input::isKeyPressed(Key::Escape))
+                window.close();
 
             window.pollEvents();
 
@@ -95,7 +96,7 @@ int main() {
 
             // 1. Матрица модели (вращаем куб со временем)
             glm::mat4 model = glm::mat4(1.0f);
-            model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
+            model = glm::rotate(model, window.getTime() * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
 
             // 2. Матрица вида (отодвигаем камеру на 3 единицы назад по оси Z)
             glm::mat4 view = glm::mat4(1.0f);
