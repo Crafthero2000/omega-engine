@@ -2,6 +2,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include "log.h"
 #include "shader.h"
 #include "window.h"
 #include "input.h"
@@ -83,10 +84,11 @@ int main() {
 
         // Главный цикл
         while (!window.shouldClose()) {
-            if (Input::isKeyPressed(Key::Escape))
-                window.close();
-
             window.pollEvents();
+            Input::update();
+
+            if (Input::isKeyDown(Key::Escape))
+                window.close();
 
             // Очищаем и экран, и буфер глубины
             glClearColor(0.1f, 0.12f, 0.15f, 1.0f);

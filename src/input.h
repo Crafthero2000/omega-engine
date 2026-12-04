@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 
 struct GLFWwindow;
 
@@ -14,7 +15,14 @@ enum class Key {
 class Input {
     public:
         static void init(GLFWwindow* win);
-        static bool isKeyPressed(Key key);
+        static void update();
+
+        static bool isKeyHeld(Key key);
+        static bool isKeyDown(Key key);
+        static bool isKeyUp(Key key);
     private:
         static GLFWwindow* window;
+        static constexpr int MAX_KEYS = 512;
+        static std::array<bool, MAX_KEYS> currentKeys;
+        static std::array<bool, MAX_KEYS> previousKeys;
 };
